@@ -1,13 +1,103 @@
 
 import { useEffect, useState } from "react";
-import axios from "axios";
 import {
   Plus, Search, Edit, Trash2, X, BookOpen,
   Image, Video, FileText, Clock, User, Eye
 } from "lucide-react";
 import "./App.css";
 
-const API = "http://localhost:5000/blogs";
+const API = "blogs";
+
+const sampleBlogs = [
+  {
+    id: "1",
+    title: "The Importance of Technology",
+    author: "Rupam",
+    content:
+      "Technology has become an essential part of modern life. It helps people communicate, learn, work and solve problems efficiently.",
+    image:
+      "https://images.unsplash.com/photo-1518770660439-4636190af475?w=900",
+    video: "",
+    createdAt: "2026-12-17",
+  },
+  {
+    id: "2",
+    title: "Benefits of Learning Programming",
+    author: "Rupam",
+    content:
+      "Programming develops logical thinking and problem-solving skills. It allows students to create websites, applications, games and software.",
+    image:
+      "https://images.unsplash.com/photo-1515879218367-8466d910aaa4?w=900",
+    video: "",
+    createdAt: "2026-12-17",
+  },
+];
+
+function getBlogs() {
+  const saved = localStorage.getItem("blogspace_blogs");
+
+  if (saved === null) {
+    localStorage.setItem(
+      "blogspace_blogs",
+      JSON.stringify(sampleBlogs)
+    );
+    return sampleBlogs;
+  }
+
+  return JSON.parse(saved);
+}
+
+function saveBlogs(blogs) {
+  localStorage.setItem(
+    "blogspace_blogs",
+    JSON.stringify(blogs)
+  );
+}
+
+const axios = {
+  async get(url) {
+    return { data: getBlogs() };
+  },
+
+  async post(url, blog) {
+    const blogs = getBlogs();
+
+    const newBlog = {
+      ...blog,
+      id: Date.now().toString(),
+    };
+
+    saveBlogs([...blogs, newBlog]);
+
+    return { data: newBlog };
+  },
+
+  async put(url, blog) {
+    const id = url.split("/").pop();
+
+    const updatedBlog = { ...blog, id };
+
+    const blogs = getBlogs().map((item) =>
+      String(item.id) === id ? updatedBlog : item
+    );
+
+    saveBlogs(blogs);
+
+    return { data: updatedBlog };
+  },
+
+  async delete(url) {
+    const id = url.split("/").pop();
+
+    const blogs = getBlogs().filter(
+      (item) => String(item.id) !== id
+    );
+
+    saveBlogs(blogs);
+
+    return { data: {} };
+  },
+}; 
 
 function App() {
   const [blogs, setBlogs] = useState([]);
