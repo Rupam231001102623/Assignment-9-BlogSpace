@@ -1,0 +1,23 @@
+
+{
+  "blogs": [
+    {
+      "id": "1",
+      "title": "The Importance of Technology",
+      "author": "Rupam",
+      "content": "Technology has become an essential part of modern life. It helps people communicate, learn, work, and solve problems more efficiently. From smartphones to artificial intelligence, technology continues to transform the world.",
+      "image": "https://images.unsplash.com/photo-1518770660439-4636190af475?w=900",
+      "video": "",
+      "createdAt": "2026-12-17"
+    },
+    {
+      "id": "2",
+      "title": "Benefits of Learning Programming",
+      "author": "Rupam",
+      "content": "Programming develops logical thinking and problem-solving skills. Learning programming allows students to create websites, applications, games, and software. It also opens opportunities in the growing technology industry.",
+      "image": "https://images.unsplash.com/photo-1515879218367-8466d910aaa4?w=900",
+      "video": "",
+      "createdAt": "2026-12-17"
+    }
+  ]
+}
